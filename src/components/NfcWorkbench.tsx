@@ -17,6 +17,7 @@ import type { DecodedNdefResult } from "@/lib/ndef";
 import { STARTER_PRESETS } from "@/lib/presets";
 import {
   TAG_CHIPS,
+  sanitizeExportFilename,
   type NfcAction,
   type Platform,
   type RoutineConfig,
@@ -61,7 +62,7 @@ function createDefaultAction(type: NfcAction["type"]): NfcAction {
 }
 
 function triggerFileDownload(filename: string, content: string, mimeType: string) {
-  const safeName = filename.replace(/[^a-zA-Z0-9._-]/g, "-");
+  const safeName = sanitizeExportFilename(filename);
   const blob = new Blob([content], { type: mimeType });
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");

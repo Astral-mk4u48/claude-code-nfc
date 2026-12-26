@@ -174,3 +174,16 @@ export function slugifyRoutine(name: string): string {
     .slice(0, 32);
   return cleaned || "nfc-routine";
 }
+
+export function sanitizeExportFilename(filename: string, fallbackExt = ".txt"): string {
+  const base = filename
+    .trim()
+    .replace(/\.\./g, "")
+    .replace(/[/\\]+/g, "-")
+    .replace(/[^a-zA-Z0-9._-]+/g, "-")
+    .replace(/^[.-]+|[.-]+$/g, "");
+  if (!base) {
+    return `nfc-routine-bundle${fallbackExt}`;
+  }
+  return base.includes(".") ? base : `${base}${fallbackExt}`;
+}

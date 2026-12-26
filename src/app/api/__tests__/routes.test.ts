@@ -28,6 +28,7 @@ describe("API routes", () => {
     const res = await generatePost(req);
     expect(res.status).toBe(200);
     expect(res.headers.get("X-Request-Id")).toBeTruthy();
+    expect(res.headers.get("Cache-Control")).toBe("no-store");
 
     const data = (await res.json()) as {
       artifact: { tagId: string; exportTxtContent: string; ndef: { rawHex: string } };
