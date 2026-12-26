@@ -86,6 +86,7 @@ export async function POST(request: Request) {
     {
       status: 200,
       headers: {
+        "Cache-Control": "no-store",
         "X-Request-Id": requestId,
         "X-RateLimit-Remaining": String(rate.remaining),
       },

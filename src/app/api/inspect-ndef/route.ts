@@ -47,6 +47,12 @@ export async function POST(request: Request) {
 
   return NextResponse.json(
     { requestId, result },
-    { status: 200, headers: { "X-Request-Id": requestId } }
+    {
+      status: 200,
+      headers: {
+        "Cache-Control": "no-store",
+        "X-Request-Id": requestId,
+      },
+    }
   );
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { compileNfcRoutine, shellQuote } from "../compiler";
 import { STARTER_PRESETS } from "../presets";
+import { sanitizeExportFilename } from "../schema";
 
 describe("NFC routine compiler", () => {
   it("compiles all starter presets with valid NDEF payloads and exportable TXT bundles", () => {
@@ -39,5 +40,13 @@ describe("NFC routine compiler", () => {
     expect(artifact.scriptCode).toContain("crypto.timingSafeEqual");
     expect(artifact.scriptCode).toContain('process.on("SIGTERM"');
     expect(artifact.scriptCode).toContain('process.on("SIGINT"');
+  });
+
+  it("sanitizes edge-case export filenames against path traversal and empty inputs", () => {
+    expect(sanitizeExportFilename("../../etc/passwd")).toBe("etc-passwd.txt");
+    expect(sanitizeExportFilename("   ")).toBe("nfc-routine-bundle.txt");
+    expect(sanitizeExportFilename("nfc-deep-work-bundle.txt")).toBe(
+      "nfc-deep-work-bundle.txt"
+    );
   });
 });
