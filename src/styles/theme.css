@@ -1,0 +1,72 @@
+/*
+ * Visual Direction: Ceramic Tag & Copper Trace
+ * Palette: 6 brand-tinted OKLCH neutrals + single technical cobalt accent (#0F4C81 equivalent)
+ *   - Canvas: oklch(97.8% 0.004 240)
+ *   - Elevated Surface: oklch(99.6% 0.002 240)
+ *   - Primary Ink: oklch(19.5% 0.012 245)
+ *   - Muted Ink: oklch(46.5% 0.010 245)
+ *   - Hairline Rule: oklch(88.5% 0.006 240)
+ *   - Primary Accent: oklch(45.5% 0.115 245)
+ * Typography: Plus Jakarta Sans (UI & display), JetBrains Mono (code, NDEF hex, byte telemetry)
+ * Layout Concept: Left-aligned single-screen developer workbench above the fold with asymmetric 44/56 split.
+ * Memorable Principle: Live NDEF Type 2 hardware byte allocation bar directly above the compiled routine.
+ */
+
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-canvas: oklch(97.8% 0.004 240);
+  --color-surface: oklch(99.6% 0.002 240);
+  --color-surface-subtle: oklch(95.2% 0.005 240);
+  --color-surface-code: oklch(17.5% 0.012 245);
+
+  --color-ink: oklch(19.5% 0.012 245);
+  --color-ink-muted: oklch(46.5% 0.010 245);
+  --color-ink-inverse: oklch(96.5% 0.004 240);
+  --color-ink-code: oklch(92.5% 0.006 240);
+
+  --color-rule: oklch(88.5% 0.006 240);
+  --color-rule-strong: oklch(78.5% 0.008 240);
+
+  --color-accent: oklch(45.5% 0.115 245);
+  --color-accent-hover: oklch(39.5% 0.115 245);
+  --color-accent-soft: oklch(93.8% 0.025 245);
+  --color-accent-ink: oklch(99.0% 0.002 240);
+
+  --color-ok: oklch(47.0% 0.110 155);
+  --color-ok-soft: oklch(94.5% 0.028 155);
+  --color-warn: oklch(55.0% 0.130 70);
+  --color-warn-soft: oklch(95.0% 0.032 75);
+  --color-err: oklch(48.0% 0.160 25);
+  --color-err-soft: oklch(94.5% 0.032 25);
+
+  --radius-none: 0px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  --shadow-none: none;
+  --shadow-subtle: 0 1px 2px oklch(19.5% 0.012 245 / 0.05);
+  --shadow-overlay: 0 4px 12px oklch(19.5% 0.012 245 / 0.08), 0 16px 32px oklch(19.5% 0.012 245 / 0.10);
+
+  --font-sans: var(--font-jakarta), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+:root {
+  --background: var(--color-canvas);
+  --foreground: var(--color-ink);
+  --card: var(--color-surface);
+  --primary: var(--color-accent);
+  --muted: var(--color-ink-muted);
+  --border: var(--color-rule);
+  --ring: var(--color-accent);
+  --destructive: var(--color-err);
+}
